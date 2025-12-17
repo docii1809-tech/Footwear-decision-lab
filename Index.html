@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Footwear Decision Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px;
+      background: #ffffff;
+    }
+    h1 {
+      font-size: 28px;
+    }
+    h2 {
+      margin-top: 32px;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 18px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 24px;
+      padding: 16px;
+      background: #eef2f5;
+      display: none;
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #555;
+    }
+    a {
+      color: #0066cc;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Footwear Decision Lab</h1>
+
+  <p>
+    We help people choose the right athletic shoes based on how they’ll be used,
+    comfort needs, and common foot issues. This site provides independent
+    recommendations and directs users to authorized retailers.
+  </p>
+
+  <h2>Shoe Finder</h2>
+
+  <label>
+    What will you use the shoes for?
+    <select id="activity">
+      <option value="running">Running</option>
+      <option value="gym">Gym / Training</option>
+      <option value="standing">Standing all day (work)</option>
+      <option value="casual">Casual / Everyday</option>
+    </select>
+  </label>
+
+  <label>
+    Your foot type or issue:
+    <select id="foot">
+      <option value="neutral">Neutral</option>
+      <option value="wide">Wide feet</option>
+      <option value="flat">Flat feet</option>
+      <option value="knee">Knee discomfort</option>
+    </select>
+  </label>
+
+  <button onclick="findShoe()">Show Recommendation</button>
+
+  <div id="result" class="result"></div>
+
+  <footer>
+    <p>
+      <strong>Affiliate Disclosure:</strong>
+      This site contains affiliate links. We may earn a commission when you
+      purchase products through partner retailers such as Hibbett Sports, at no
+      additional cost to you.
+    </p>
+
+    <p>
+      <a href="#">About</a> |
+      <a href="#">Contact</a>
+    </p>
+
+    <p>
+      Footwear Decision Lab is an independent resource and is not affiliated with
+      or endorsed by any footwear brand.
+    </p>
+  </footer>
+
+</div>
+
+<script>
+  function findShoe() {
+    const activity = document.getElementById("activity").value;
+    const foot = document.getElementById("foot").value;
+
+    let recommendation = "";
+
+    if (activity === "standing") {
+      recommendation = "Nike Air Monarch IV – popular for all-day standing and support.";
+    } else if (activity === "running" && foot === "flat") {
+      recommendation = "Nike Air Zoom Structure – designed for stability during runs.";
+    } else if (activity === "gym") {
+      recommendation = "Nike Metcon series – built for training and lifting.";
+    } else {
+      recommendation = "Nike Air Max models – suitable for everyday comfort.";
+    }
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML = `
+      <strong>Recommended Shoe:</strong><br><br>
+      ${recommendation}<br><br>
+      <em>Available through authorized retailers such as Hibbett Sports.</em>
+    `;
+  }
+</script>
+
+</body>
+  </html>
